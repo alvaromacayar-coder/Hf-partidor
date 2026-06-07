@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partidor Higueras Flow</title>
+<style>
+body{margin:0;display:flex;justify-content:center;align-items:center;height:100vh;font-family:Arial,sans-serif;background:green;color:white;}
+#timer{font-size:30vw;font-weight:bold;text-align:center;}
+</style>
+</head>
+<body>
+<div id="timer">30</div>
+<script>
+let count=30;
+const timer=document.getElementById('timer');
+
+function beep(freq,duration){
+ try{
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.frequency.value=freq;
+  gain.gain.value=0.2;
+  osc.start();
+  osc.stop(ctx.currentTime + duration/1000);
+ }catch(e){}
+}
+
+function update(){
+ if(count>5){
+   document.body.style.background='green';
+   timer.textContent=count;
+ } else if(count>0){
+   document.body.style.background='orange';
+   timer.textContent=count;
+   beep(1000,120);
+ } else {
+   document.body.style.background='red';
+   timer.textContent='GO!';
+   beep(1500,500);
+   setTimeout(()=>{count=31;},1000);
+ }
+ count--;
+}
+
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
